@@ -1,0 +1,129 @@
+.case-detail-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+}
+
+.case-panel { padding: 20px; }
+
+.case-panel__title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 14px;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+
+.case-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.case-fact span {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.case-fact strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+.case-desc {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.case-suspect-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-glow);
+  border: 1px solid rgba(232,163,61,0.25);
+}
+
+.case-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.case-list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.case-list-item:last-child { border-bottom: none; }
+
+.case-list-item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.case-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.case-activity-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.case-activity-item:last-child { border-bottom: none; }
+
+.case-activity-item__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.case-activity-item__body { flex: 1; }
+
+.case-activity-item__title {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.case-activity-item__justification {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-top: 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+.case-activity-item__time {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .case-detail-grid { grid-template-columns: 1fr; }
+  .case-facts { grid-template-columns: 1fr 1fr; }
+}

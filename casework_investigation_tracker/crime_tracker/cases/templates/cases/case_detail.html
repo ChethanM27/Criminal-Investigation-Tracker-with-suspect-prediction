@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}{{ case.case_number }} - Criminal Investigation Tracker{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h3>{{ case.case_number }}: {{ case.title }}</h3>
+        <span class="badge status-{{ case.status }}">{{ case.get_status_display }}</span>
+    </div>
+    {% if not case.confirmed_suspect %}
+    <form method="post" action="{% url 'predictions:run' case.id %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger"><i class="bi bi-cpu"></i> Run Suspect Prediction</button>
+    </form>
+    {% endif %}
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card card-stat p-3 mb-3">
+            <h6>Case Details</h6>
+            <table class="table table-sm mb-0">
+                <tr><th>Crime Type</th><td>{{ case.get_crime_type_display }}</td></tr>
+                <tr><th>Location Type</th><td>{{ case.get_location_type_display }}</td></tr>
+                <tr><th>Area</th><td>{{ case.area }}</td></tr>
+                <tr><th>Time of Day</th><td>{{ case.get_time_of_day_display }}</td></tr>
+                <tr><th>Day of Week</th><td>{{ case.get_day_of_week_display }}</td></tr>
+                <tr><th>Weapon Used</th><td>{{ case.get_weapon_used_display }}</td></tr>
+                <tr><th>Date Occurred</th><td>{{ case.date_occurred }}</td></tr>
+                <tr><th>Date Reported</th><td>{{ case.date_reported }}</td></tr>
+                <tr><th>Assigned Officer</th><td>{{ case.assigned_officer|default:"-" }}</td></tr>
+            </table>
+            {% if case.description %}<p class="mt-2 mb-0 text-muted">{{ case.description }}</p>{% endif %}
+        </div>
+
+        <div class="card card-stat p-3 mb-3">
+            <h6>Confirmed Suspect</h6>
+            {% if case.confirmed_suspect %}
+                <p class="mb-0">
+                    <a href="{% url 'suspects:detail' case.confirmed_suspect.id %}">{{ case.confirmed_suspect.full_name }}</a>
+                    ({{ case.confirmed_suspect.suspect_code }})
+                </p>
+            {% else %}
+                <p class="text-muted mb-0">No suspect confirmed yet. Run the prediction engine to get ranked suggestions.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card card-stat p-3 mb-3">
+            <h6>Evidence</h6>
+            {% for e in evidence_items %}
+                <div class="border-bottom py-2">
+                    <strong>{{ e.get_evidence_type_display }}</strong> - {{ e.description }}
+                    <div class="small text-muted">Collected by {{ e.collected_by|default:"-" }} {% if e.collected_on %}on {{ e.collected_on }}{% endif %}</div>
+                </div>
+            {% empty %}
+                <p class="text-muted mb-0">No evidence logged yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card card-stat p-3 mb-3">
+            <h6>Witnesses</h6>
+            {% for w in witnesses %}
+                <div class="border-bottom py-2">
+                    <strong>{{ w.name }}</strong> - {{ w.statement|default:"No statement recorded" }}
+                </div>
+            {% empty %}
+                <p class="text-muted mb-0">No witnesses logged yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% if prediction_runs %}
+<div class="card card-stat p-3 mt-2">
+    <h6>Latest Suspect Prediction Results</h6>
+    {% with run=prediction_runs.0 %}
+    <p class="small text-muted">Model version: {{ run.model_version }} &middot; Run at {{ run.run_at }}</p>
+    <table class="table table-hover align-middle">
+        <thead><tr><th>#</th><th>Suspect</th><th>Known Area</th><th>Primary Crime Type</th><th>Confidence</th></tr></thead>
+        <tbody>
+        {% for r in run.results.all %}
+            <tr>
+                <td>{{ r.rank }}</td>
+                <td><a href="{% url 'suspects:detail' r.suspect.id %}">{{ r.suspect.full_name }}</a> ({{ r.suspect.suspect_code }})</td>
+                <td>{{ r.suspect.known_area }}</td>
+                <td>{{ r.suspect.get_primary_crime_type_display }}</td>
+                <td style="width: 220px;">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="confidence-bar flex-grow-1"><div class="confidence-fill" style="width: {{ r.confidence_score|floatformat:0 }}%"></div></div>
+                        <span class="small">{{ r.confidence_score|floatformat:1 }}%</span>
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% endwith %}
+</div>
+{% endif %}
+{% endblock %}

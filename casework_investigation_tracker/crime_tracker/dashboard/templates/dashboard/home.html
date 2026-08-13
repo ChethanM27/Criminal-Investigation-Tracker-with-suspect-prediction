@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Criminal Investigation Tracker{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Investigation Dashboard</h3>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-2 col-6">
+        <div class="card card-stat p-3 text-center">
+            <div class="fs-4 fw-bold">{{ total_cases }}</div>
+            <div class="text-muted small">Total Cases</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="card card-stat p-3 text-center">
+            <div class="fs-4 fw-bold text-warning">{{ open_cases }}</div>
+            <div class="text-muted small">Open / Investigating</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="card card-stat p-3 text-center">
+            <div class="fs-4 fw-bold text-success">{{ closed_cases }}</div>
+            <div class="text-muted small">Closed Cases</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="card card-stat p-3 text-center">
+            <div class="fs-4 fw-bold">{{ closure_rate }}%</div>
+            <div class="text-muted small">Closure Rate</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="card card-stat p-3 text-center">
+            <div class="fs-4 fw-bold">{{ total_suspects }}</div>
+            <div class="text-muted small">Known Suspects</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-6">
+        <div class="card card-stat p-3 text-center">
+            <div class="fs-4 fw-bold text-danger">{{ high_risk_suspects }}</div>
+            <div class="text-muted small">High Risk Suspects</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Cases by Crime Type</h6>
+            <canvas id="crimeTypeChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Top Crime Hotspots (Area)</h6>
+            <canvas id="areaChart" height="220"></canvas>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-stat p-3">
+            <h6 class="mb-3">Case Status Breakdown</h6>
+            <canvas id="statusChart" height="220"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="card card-stat p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="mb-0">Recent Cases</h6>
+        <a href="{% url 'cases:list' %}" class="btn btn-sm btn-outline-primary">View all cases</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Case #</th><th>Title</th><th>Crime Type</th><th>Area</th><th>Status</th><th>Suspect</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in recent_cases %}
+                <tr onclick="window.location='{% url 'cases:detail' case.id %}'" style="cursor:pointer">
+                    <td>{{ case.case_number }}</td>
+                    <td>{{ case.title }}</td>
+                    <td>{{ case.get_crime_type_display }}</td>
+                    <td>{{ case.area }}</td>
+                    <td><span class="badge status-{{ case.status }}">{{ case.get_status_display }}</span></td>
+                    <td>{% if case.confirmed_suspect %}{{ case.confirmed_suspect.full_name }}{% else %}<span class="text-muted">Unidentified</span>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    const crimeByType = {{ crime_by_type_json|safe }};
+    const casesByArea = {{ cases_by_area_json|safe }};
+    const casesByStatus = {{ cases_by_status_json|safe }};
+
+    new Chart(document.getElementById('crimeTypeChart'), {
+        type: 'bar',
+        data: {
+            labels: crimeByType.map(d => d.crime_type),
+            datasets: [{ label: 'Cases', data: crimeByType.map(d => d.count), backgroundColor: '#0f1b2d' }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('areaChart'), {
+        type: 'bar',
+        data: {
+            labels: casesByArea.map(d => d.area),
+            datasets: [{ label: 'Cases', data: casesByArea.map(d => d.count), backgroundColor: '#c0392b' }]
+        },
+        options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: casesByStatus.map(d => d.status),
+            datasets: [{ data: casesByStatus.map(d => d.count), backgroundColor: ['#e67e22', '#2980b9', '#27ae60', '#7f8c8d'] }]
+        }
+    });
+</script>
+{% endblock %}

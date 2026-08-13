@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-08-05T04:49:00.134252",
+  "dataset": {
+    "n_solved_cases": 2201,
+    "n_suspect_classes": 150,
+    "n_train": 1760,
+    "n_test": 441
+  },
+  "baseline_comparison": {
+    "random_forest": {
+      "cv_mean_accuracy": 0.6102,
+      "cv_std_accuracy": 0.0158,
+      "cv_fold_scores": [
+        0.61,
+        0.6386,
+        0.6114,
+        0.5977,
+        0.5932
+      ],
+      "train_time_seconds": 4.54
+    },
+    "logistic_regression": {
+      "cv_mean_accuracy": 0.6179,
+      "cv_std_accuracy": 0.0174,
+      "cv_fold_scores": [
+        0.6168,
+        0.6227,
+        0.6432,
+        0.6182,
+        0.5886
+      ],
+      "train_time_seconds": 0.7
+    },
+    "k_nearest_neighbors": {
+      "cv_mean_accuracy": 0.5525,
+      "cv_std_accuracy": 0.0205,
+      "cv_fold_scores": [
+        0.5556,
+        0.5523,
+        0.5455,
+        0.5864,
+        0.5227
+      ],
+      "train_time_seconds": 0.08
+    }
+  },
+  "production_model": {
+    "name": "random_forest",
+    "held_out_accuracy": 0.6168,
+    "held_out_top3_accuracy": 0.8005,
+    "macro_avg_precision": 0.6352,
+    "macro_avg_recall": 0.6122,
+    "macro_avg_f1": 0.5979,
+    "weighted_avg_precision": 0.6505,
+    "weighted_avg_recall": 0.6168,
+    "weighted_avg_f1": 0.6075
+  },
+  "top_confusions": [
+    {
+      "true_suspect": "SUS-0009 (Christina Rodriguez)",
+      "predicted_suspect": "SUS-0126 (Judy Brown)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0031 (Hector Mejia)",
+      "predicted_suspect": "SUS-0076 (Alison Young)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0033 (Meghan Cobb)",
+      "predicted_suspect": "SUS-0012 (Paul Perry)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0040 (Heather Williams)",
+      "predicted_suspect": "SUS-0050 (Sara Lloyd)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0053 (Christopher Morgan)",
+      "predicted_suspect": "SUS-0049 (Christine Robbins)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0104 (Robert Richmond)",
+      "predicted_suspect": "SUS-0074 (Nicholas Martin)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0109 (Ashley Fuller)",
+      "predicted_suspect": "SUS-0142 (Anthony Parker)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0121 (Vanessa Beck)",
+      "predicted_suspect": "SUS-0136 (Daniel Marsh)",
+      "count": 2
+    },
+    {
+      "true_suspect": "SUS-0001 (Erika Berry)",
+      "predicted_suspect": "SUS-0063 (Brian Lopez)",
+      "count": 1
+    },
+    {
+      "true_suspect": "SUS-0001 (Erika Berry)",
+      "predicted_suspect": "SUS-0145 (Deanna Garza)",
+      "count": 1
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "area",
+      "importance": 0.3559
+    },
+    {
+      "feature": "time_of_day",
+      "importance": 0.1831
+    },
+    {
+      "feature": "crime_type",
+      "importance": 0.1525
+    },
+    {
+      "feature": "location_type",
+      "importance": 0.1044
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.1032
+    },
+    {
+      "feature": "weapon_used",
+      "importance": 0.1009
+    }
+  ]
+}

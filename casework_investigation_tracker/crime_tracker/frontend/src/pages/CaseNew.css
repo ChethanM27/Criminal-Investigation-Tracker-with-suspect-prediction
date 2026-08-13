@@ -1,0 +1,77 @@
+.case-form {
+  padding: 28px;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.case-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.case-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.case-form__full { display: flex; flex-direction: column; gap: 6px; }
+
+.case-form input, .case-form select, .case-form textarea {
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.case-form input:focus, .case-form select:focus, .case-form textarea:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+
+.case-form input.has-error, .case-form select.has-error {
+  border-color: var(--red);
+}
+
+.field-error {
+  color: #E07A6E;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 2px;
+}
+
+.case-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.case-form__error {
+  font-size: 12.5px;
+  color: #E07A6E;
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.2);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  word-break: break-word;
+}
+
+@media (max-width: 700px) {
+  .case-form__row { grid-template-columns: 1fr; }
+}

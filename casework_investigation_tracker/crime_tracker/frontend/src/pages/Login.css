@@ -1,0 +1,110 @@
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 24px;
+}
+
+.login__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(232,163,61,0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(79,182,168,0.08), transparent 45%),
+    var(--ink);
+  z-index: 0;
+}
+
+.login__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 36px;
+}
+
+.login__mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--paper-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.login__title {
+  font-size: 24px;
+  color: var(--text-on-paper);
+  margin-top: 10px;
+}
+
+.login__sub {
+  font-size: 13.5px;
+  color: var(--text-on-paper-muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.login__form {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login__label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-on-paper-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.login__input {
+  border: 1px solid rgba(43,36,22,0.18);
+  background: rgba(255,255,255,0.5);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  font-size: 14px;
+  color: var(--text-on-paper);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.login__input:focus {
+  outline: none;
+  border-color: var(--amber-dim);
+  background: rgba(255,255,255,0.85);
+}
+
+.login__error {
+  font-size: 12.5px;
+  color: var(--red);
+  background: rgba(192,57,43,0.08);
+  border: 1px solid rgba(192,57,43,0.2);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.login__submit {
+  margin-top: 6px;
+  width: 100%;
+  padding: 12px;
+}
+
+.login__hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-on-paper-muted);
+  opacity: 0.7;
+}

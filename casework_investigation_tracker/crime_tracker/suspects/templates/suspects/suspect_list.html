@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Suspects - Criminal Investigation Tracker{% endblock %}
+{% block content %}
+<h3 class="mb-3">Suspect Database</h3>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search name / code">
+    </div>
+    <div class="col-md-3">
+        <select name="crime_type" class="form-select">
+            <option value="">All crime types</option>
+            {% for val, label in crime_type_choices %}
+            <option value="{{ val }}" {% if val == selected_crime_type %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="risk_level" class="form-select">
+            <option value="">All risk levels</option>
+            {% for val, label in risk_choices %}
+            <option value="{{ val }}" {% if val == selected_risk %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-outline-secondary w-100" type="submit">Filter</button>
+    </div>
+</form>
+
+<div class="row g-3">
+    {% for suspect in suspects %}
+    <div class="col-md-3">
+        <a href="{% url 'suspects:detail' suspect.id %}" class="text-decoration-none text-dark">
+            <div class="card card-stat p-3 h-100">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ suspect.full_name }}</strong>
+                    <span class="badge badge-risk-{{ suspect.risk_level }}">{{ suspect.get_risk_level_display }}</span>
+                </div>
+                <div class="small text-muted">{{ suspect.suspect_code }}</div>
+                <div class="mt-2 small">
+                    <div><i class="bi bi-tag"></i> {{ suspect.primary_crime_type }}</div>
+                    <div><i class="bi bi-geo-alt"></i> {{ suspect.known_area }}</div>
+                    <div><i class="bi bi-clock-history"></i> {{ suspect.prior_convictions }} prior convictions</div>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">No suspects found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
