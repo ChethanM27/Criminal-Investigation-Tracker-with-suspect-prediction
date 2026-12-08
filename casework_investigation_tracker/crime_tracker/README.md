@@ -129,7 +129,7 @@ RandomForest component alone (before blending) scores:
 > isolation (as scikit-learn evaluates it) — they predate, and are
 > unaffected by, the rule-match/ML blending change described in section 3.
 > The feature-importance finding (area dominating at ~36%) is exactly what
-> motivated giving the ML component a minority (35%) weight rather than
+> motivated giving the ML component a minority (30%) weight rather than
 > trusting it as the primary signal.
 
 A single accuracy number from one train/test split is not a rigorous

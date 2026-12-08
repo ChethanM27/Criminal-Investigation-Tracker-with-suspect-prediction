@@ -132,7 +132,7 @@ rankings, not just an accuracy check.
 | Mandatory written justification | Forces explicit reasoning | Doesn't verify the reasoning is sound |
 | Supervisor-only confirmation | Adds a second reviewer | Doesn't guarantee independent judgment |
 | Full audit trail | Makes patterns reviewable after the fact | Doesn't prevent bias in the moment |
-| Explainable match fractions (e.g. "5/7 clues") | Shows *exactly* how many and which fields matched, not just an opaque score | Doesn't make the ML component's 35% contribution individually explainable per-prediction (see "Future work") |
+| Explainable match fractions (e.g. "5/7 clues") | Shows *exactly* how many and which fields matched, not just an opaque score | Doesn't make the ML component's 30% contribution individually explainable per-prediction (see "Future work") |
 
 **What real deployment would additionally require**, beyond what a
 student project can deliver:
